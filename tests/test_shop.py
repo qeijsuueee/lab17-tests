@@ -51,7 +51,7 @@ async def test_pre_checkout_already_paid(dp, bot, session, store):
 async def test_pre_checkout_ok(dp, bot, session):
     await dp.feed_update(bot, make_pre_checkout_update("python"))
     ans = session.last(AnswerPreCheckoutQuery)
-    assert ans.ok is False
+    assert ans.ok is True
 
 
 async def test_paid_unknown_payload(dp, bot, session):
